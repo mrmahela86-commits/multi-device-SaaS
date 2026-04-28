@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SUPA NOVA BOT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS YA KISASA (Modern CSS 2026 Features & Resets) */
+        :root {
+            --bg-color: #060913;
+            --card-bg: #111526;
+            --primary-cyan: #00e5ff;
+            --primary-red: #ff003c;
+            --primary-yellow: #ffea00;
+            --text-main: #e0e0e0;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden; /* Hakuna kuscroll kwenda pembeni */
+            position: relative;
+        }
+
+        /* Animated Background (Nyota zinazocheza) */
+        #stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 5px white; }
+        }
+
+        /* Header Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(6, 9, 19, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-brand {
+            color: var(--primary-cyan);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-back {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            min-height: 30vh;
+        }
+
+        .hero h1 {
+            color: var(--primary-yellow);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .hero p span {
+            color: #b026ff; /* Rangi ya zambarau kwa msisitizo */
+            font-weight: bold;
+        }
+
+        /* Main Content Card (Design kama picha) */
+        .container {
+            padding: 20px;
+            min-height: 100vh; /* Inafanya chini isionekane hadi uscroll */
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s forwards ease-out;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            color: var(--primary-cyan);
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-status {
+            color: var(--primary-yellow);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Typewriter Text Area */
+        .description-box {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 150px;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 15px;
+            background-color: var(--primary-cyan);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-red {
+            background-color: var(--primary-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.3);
+        }
+
+        .btn-cyan {
+            background-color: var(--primary-cyan);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Social Icons Section */
+        .social-section {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 50px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        .social-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-cyan);
+            color: black;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+        }
+
+        .social-icon.whatsapp:hover { background: #25D366; color: white; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+        .social-icon.tiktok:hover { background: #ff0050; color: white; box-shadow: 0 5px 15px rgba(255, 0, 80, 0.4); }
+        .social-icon.github:hover { background: #ffffff; color: black; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4); }
+        .social-icon.email:hover { background: #ea4335; color: white; box-shadow: 0 5px 15px rgba(234, 67, 53, 0.4); }
+
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <audio id="typeSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <nav class="navbar">
+        <div class="nav-brand">SUPA NOVA v1.0</div>
+        <a href="#" class="nav-back"><i class="fa-solid fa-arrow-left"></i> BACK</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Supa Nova Hub</h1>
+        <p>Hey <span>SHADOW</span>, hapa ndipo mapinduzi ya kiteknolojia yanapotokea!</p>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">SUPA NOVA BOT</div>
+                <div class="card-status">Developer: Ibrahimu | Sponsor: Lupin</div>
+            </div>
+            
+            <div class="description-box">
+                <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
+            </div>
+
+            <div class="btn-group">
+                <a href="#" class="btn btn-red"><i class="fa-brands fa-youtube"></i> WATCH TUTORIAL</a>
+                <a href="https://supa-nova-pair.onrender.com" target="_blank" class="btn btn-cyan">PAIR SUPA NOVA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <h3 class="social-title">Wasiliana na Sponsor (Lupin Starnley Jimmoh)</h3>
+            <div class="social-icons">
+                <a href="https://github.com/lupinstarnley" target="_blank" class="social-icon github" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.tiktok.com/@lupinstarnley" target="_blank" class="social-icon tiktok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://wa.me/255780470905?text=Hello%20Lupin%20Starnley,%20I%20am%20very%20impressed%20with%20the%20SUPA%20NOVA%20Bot.%20I%20would%20like%20to%20know%20more%20details!" target="_blank" class="social-icon whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:lupinstarnleyy006@gmail.com?subject=Inquiry%20About%20SUPA%20NOVA%20Bot&body=Hello%20Lupin%20Starnley,%0A%0AI%20saw%20the%20amazing%20SUPA%20NOVA%20bot%20developed%20by%20Ibrahimu.%20I%20am%20interested%20and%20would%20love%20to%20get%20more%20information.%0A%0AThank%20you!" class="social-icon email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Kutengeneza Nyota kwa Background
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            const starCount = 150; // Idadi ya nyota
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random size, position and animation duration
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. Typewriter Effect Logic
+        const textToType = "Mambo vipi SHADOW? SUPA NOVA ni bot wa kiwango cha kimataifa uliotengenezwa na Developer hatari na mbobezi, Ibrahimu Frank John. Kijana huyu ana kipaji cha ajabu kwenye masuala ya codes na ubunifu wake ni wa kipekee sana. Kwa kudhaminiwa na kusimamiwa na mimi, Lupin Starnley Jimmoh, tunakuletea mfumo salama, wa haraka na wenye uwezo mkubwa. Hapa kazi tu, hakuna janja janja! Bonyeza 'PAIR' hapo chini kuanza safari yako.";
+        
+        const typeContainer = document.getElementById("typewriter-text");
+        const typeSound = document.getElementById("typeSound");
+        let i = 0;
+        let isTyping = false;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                // Play sound randomly or gently
+                if (i % 3 === 0) { // Sauti isipige sana ili isisumbue
+                    typeSound.currentTime = 0;
+                    typeSound.volume = 0.1;
+                    typeSound.play().catch(e => console.log("Audio play blocked by browser autoplay policy until user interacts"));
+                }
+                
+                // Check if it's a specific name to bold it
+                let char = textToType.charAt(i);
+                typeContainer.innerHTML += char;
+                i++;
+                
+                // Randomize typing speed for realism
+                let speed = Math.random() * 30 + 20; 
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Anza kuandika baada ya sekunde 1 (Ili mtumiaji aone vizuri card ikitokea)
+        setTimeout(() => {
+            // Ili sauti ifanye kazi vizuri browser nyingi zinataka user aguse kwanza, 
+            // hivyo tunaweka listener ndogo kwenye document
+            document.body.addEventListener('click', function initAudio() {
+                typeSound.play().then(() => typeSound.pause()).catch(e => {});
+                document.body.removeEventListener('click', initAudio);
+            }, {once: true});
+
+            typeWriter();
+        }, 1000);
+    </script>
+</body>
+</html>
